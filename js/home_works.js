@@ -1,20 +1,34 @@
-// MOVE BLOCK HW 1.2
+// CHECKER GMAIL
 
-const parentBlock = document.querySelector('.parent_block');
-const childBlock = document.querySelector('.child_block');
 
-let positionX = 0
-let positionY = 0
+let gmail_input = document.querySelector('#gmail_input');
+let gmail_button = document.querySelector('#gmail_button');
+let checker = document.querySelector('.checker');
 
-const offWidth = parentBlock.offsetWidth - childBlock.offsetWidth
-const offHeight = parentBlock.offsetHeight - childBlock.offsetHeight
+let reGExp = /^\w{3,}@gmail\.com$/;
 
-const moveBlock = () => {
-    if (positionX < offWidth) positionX++
-    if (positionX >= offWidth && positionY < offHeight) positionY++
-    childBlock.style.left = `${positionX}px`
-    childBlock.style.top = `${positionY}px`
-    requestAnimationFrame(moveBlock)
+gmail_button.onclick = () => {
+    if (reGExp.test(gmail_input.value)) {
+        checker.innerHTML = 'OK'
+        checker.style.color = 'blue'
+    } else {
+        checker.innerHTML = 'Error'
+        checker.style.color = 'red'
+    }
 }
 
-moveBlock();
+//-----------------------------------------------------------------------
+
+// MOVE BLOCK 
+
+let child_block = document.querySelector('.child_block');
+
+let pixels = 0;
+
+ let Move = () => {
+    pixels++
+    pixels < 449 ? child_block.style.left = `${pixels}px` : ''
+    requestAnimationFrame(Move)
+ }
+ Move()
+
