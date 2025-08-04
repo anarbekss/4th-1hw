@@ -5,7 +5,7 @@ let gmail_input = document.querySelector('#gmail_input');
 let gmail_button = document.querySelector('#gmail_button');
 let checker = document.querySelector('.checker');
 
-let reGExp = /^\w{3,}@gmail\.com$/;
+let reGExp = /^[a-zA-Z]\w{3,}@gmail\.com$/;
 
 gmail_button.onclick = () => {
     if (reGExp.test(gmail_input.value)) {
